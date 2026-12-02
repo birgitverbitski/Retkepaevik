@@ -1,8 +1,10 @@
 from random import choice
 from andmehaldus import salvesta_andmed, loe_andmed
 
+#Loeme programmi käivitamisel varem salvestatud kasutajaandmed.
 andmed = loe_andmed()
 
+# Kontrollime kasutaja sisendit, lisame ülesande ja salvestame andmed.
 def lisa_ulesanne (ulesande_nimetus, xp_vaartus):
     if not isinstance(ulesande_nimetus, str):
         return "Ülesande nimetus peab olema tekst!"
@@ -20,6 +22,7 @@ def lisa_ulesanne (ulesande_nimetus, xp_vaartus):
     andmed["ulesanded"].append(uus_sonastik)
     salvesta_andmed(andmed)
 
+# Märgime ülesande tehtuks ja lisame kasutajale XP-d. Lisaks kontrollime, et sama ülesande eest ei saaks korduvalt XP-d.
 def taida_ulesanne (indeks):
     if not isinstance(indeks, int):
         return "Vigane ülesande indeks!"
@@ -32,6 +35,7 @@ def taida_ulesanne (indeks):
         andmed["xp_kogu"] += andmed["ulesanded"][indeks]["ul_xp"]
         salvesta_andmed(andmed)
 
+# Tagastame aktiivsed ülesanded koos nende algsete indeksitega.
 def aktiivsed_ulesanded ():
     nimekiri_aktiivsed_ulesanded = []
 
@@ -41,6 +45,7 @@ def aktiivsed_ulesanded ():
 
     return nimekiri_aktiivsed_ulesanded
 
+# Tagastame tehtud ülesanded koos nende algsete indeksitega.
 def tehtud_ulesanded ():
     nimekiri_tehtud_ulesanded = []
 
@@ -50,6 +55,7 @@ def tehtud_ulesanded ():
 
     return nimekiri_tehtud_ulesanded
 
+# Määrame kasutaja pikaajalise eesmärgi.
 def maara_eesmark(eesmargi_nimi):
     if not isinstance(eesmargi_nimi, str):
         return "Eesmärgi nimetus peab olema tekst!"
@@ -60,6 +66,7 @@ def maara_eesmark(eesmargi_nimi):
     andmed["eesmark"]["nimi"] = eesmargi_nimi
     salvesta_andmed(andmed)
 
+# Lisame eesmärgile uue etapi ja määrame selle avatuse. Uus etapp avaneb kohe, kui see on esimene etapp või kui eelmine etapp on juba tehtud.
 def lisa_etapp(etapi_nimi):
     if not isinstance(etapi_nimi, str):
         return "Etapi nimetus peab olema tekst!"
@@ -77,6 +84,7 @@ def lisa_etapp(etapi_nimi):
     andmed["eesmark"]["etapid"].append(uus_etapi_sonastik)
     salvesta_andmed(andmed)
 
+# Märgime etapi tehtuks ja avame järgmise etapi. Täita saab ainult avatud ja seni täitmata etappi.
 def taida_etapp (indeks):
     if not isinstance(indeks, int):
         return "Vigane etapi indeks!"
@@ -91,6 +99,7 @@ def taida_etapp (indeks):
 
         salvesta_andmed(andmed)
 
+# Lisame kasutaja isiklike auhindade nimekirja uue auhinna.
 def lisa_auhind (auhinna_nimi):
     if not isinstance(auhinna_nimi, str):
         return "Auhinna nimetus peab olema tekst!"
@@ -101,6 +110,7 @@ def lisa_auhind (auhinna_nimi):
     andmed["auhinnad"].append(auhinna_nimi)
     salvesta_andmed(andmed)
 
+# Loosime 100 XP eest kasutajale juhusliku auhinna. Kontrollime, kas kasutajal on piisavalt XP-d ning kas auhindade nimekirjas on vähemalt üks auhind.
 def ava_auhinnakast ():
     if andmed["xp_kogu"] < 100:
         return False, "Sul ei ole piisavalt XP-d."
