@@ -1,0 +1,18 @@
+# PyCharm
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtuaalkeskkond
+.venv/
+venv/
+
+# MacOS
+.DS_Store
+__MACOSX/
+
+# Kasutaja kohalikud andmed
+andmed.json
+andmed_varukoopia.json
