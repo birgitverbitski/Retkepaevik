@@ -49,6 +49,34 @@ Programmi saab käivitada ka terminalist käsuga:
 python3 main.py
 ```
 
+## Programmi kasutamine
+
+### Ülesanded ja XP
+
+1. Lisa uus ülesanne ja määra sellele XP väärtus.
+2. Märgi ülesanne pärast selle täitmist tehtuks.
+3. Ülesande eest saadud XP lisatakse automaatselt kasutaja XP saldole.
+4. Aktiivseid ja tehtud ülesandeid saab vaadata eraldi.
+
+### Pikaajaline eesmärk
+
+1. Määra endale pikaajaline eesmärk.
+2. Lisa eesmärgi saavutamiseks vajalikud etapid.
+3. Täida avatud etapp, et avada järgmine etapp.
+
+### Auhinnad
+
+1. Lisa endale meelepärased auhinnad.
+2. Kogu ülesannete täitmisega vähemalt 100 XP-d.
+3. Ava auhinnakast, et saada juhuslik auhind enda koostatud nimekirjast.
+4. Auhinnakasti avamisel vähendatakse XP saldot 100 punkti võrra.
+
+### Andmete säilimine
+
+Kõik muudatused salvestatakse automaatselt.
+Programmi sulgemisel ja uuesti käivitamisel säilivad
+kasutaja varasemad andmed.
+
 ## Projekti failid
 
 | Fail või kaust | Kirjeldus |
