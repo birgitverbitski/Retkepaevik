@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import font, messagebox, ttk
 
 
-PILDID = Path(__file__).with_name("pildid")
+PILDID = Path(__file__).with_name("pildid")# Määrame kujunduselementide kausta asukoha.
 # Hind peab vastama backend.py auhinnakasti hinnale.
 KASTI_HIND = 100
 TAUST = "#F2F5FD"
@@ -18,24 +18,24 @@ MEREKARVA = "#37878D"
 KULD = "#F9CC70"
 KREEM = "#FFF0CD"
 
-
+# Loome kasutajaliidese elementide paigutamiseks raami.
 def raam(vanem, taust=None, vahe=0, serv=False):
     return tk.Frame(vanem, bg=taust or vanem["bg"], padx=vahe, pady=vahe,
                     highlightthickness=int(serv), highlightbackground=JOON)
 
-
+# Loome vastava kujundusega tekstielemendi.
 def tekst(vanem, sisu, suurus=15, paks=False, toon=TINT, laius=0):
     return tk.Label(vanem, text=sisu, bg=vanem["bg"], fg=toon, anchor="w",
                     justify="left", wraplength=laius, padx=0, pady=0,
                     font=("Helvetica", -suurus, "bold" if paks else "normal"))
 
-
+# Loome nupu ja seome selle vastava tegevusega.
 def nupp(vanem, silt, tegevus, stiil="TButton"):
     return ttk.Button(vanem, text=silt, command=tegevus, style=stiil, width=-6)
 
-
+# Retkepäeviku graafilise kasutajaliidese põhiklass.
 class Retkepaevik:
-    def __init__(self, aken, backend):
+    def __init__(self, aken, backend):# Seadistame programmi akna, kujunduse ja navigatsiooni.
         self.aken = aken
         self.backend = backend
         self.vaade = "Ülevaade"
@@ -47,7 +47,7 @@ class Retkepaevik:
         aken.minsize(800, 570)
         aken.configure(bg=TAUST)
 
-        stiil = ttk.Style(aken)
+        stiil = ttk.Style(aken) # Seadistame kasutajaliidese elementide visuaalse kujunduse.
         stiil.theme_use("clam")
         kiri = font.nametofont("TkDefaultFont").actual("family")
         stiil.configure("TButton", font=(kiri, -14, "bold"), padding=(12, 8),
@@ -76,7 +76,7 @@ class Retkepaevik:
         self.pilt(saldo, "taht").pack(side="left", padx=3)
         self.xp = tekst(saldo, "", 15, True, "#825416")
         self.xp.pack(side="left")
-
+# Loome keritava sisuala erinevate vaadete kuvamiseks.
         self.louend = tk.Canvas(aken, highlightthickness=0, bg=TAUST)
         riba = ttk.Scrollbar(aken, orient="vertical", command=self.louend.yview)
         riba.pack(side="right", fill="y")
@@ -90,7 +90,8 @@ class Retkepaevik:
         for klahv, suund in [("<Button-4>", -1), ("<Button-5>", 1)]:
             aken.bind(klahv, lambda e, samm=suund: self.louend.yview_scroll(samm, "units"))
         self.ava("Ülevaade")
-
+        
+# Kuvame kasutajaliideses vajaliku pildi.
     def pilt(self, vanem, nimi, taust=None):
         ikoon = self.pildid[nimi]
         silt = tk.Label(vanem, image=ikoon, bg=taust or vanem["bg"], bd=0)
@@ -98,6 +99,7 @@ class Retkepaevik:
             silt.configure(width=ikoon.width() + 12, height=ikoon.height() + 12)
         return silt
 
+    # Eemaldame eelmise vaate sisu ja uuendame XP saldot.
     def puhasta(self, taust):
         for vidin in self.sisu.winfo_children():
             vidin.destroy()
@@ -108,6 +110,7 @@ class Retkepaevik:
         for nimi, valik in self.menunupud.items():
             valik.configure(style="TButton" if nimi == self.vaade else "Menuu.TButton")
 
+    # Avame kasutaja valitud vaate.
     def ava(self, vaade, voit=None):
         self.vaade = vaade
         self.puhasta(HELE_TAUST if vaade == "Ülevaade" else TAUST)
@@ -118,6 +121,7 @@ class Retkepaevik:
         else:
             self.auhinnad(voit)
 
+    # Kuvame teate auhinnakasti avamise võimalikkuse kohta.
     def kasti_vihje(self):
         puudu = max(0, KASTI_HIND - self.backend.andmed["xp_kogu"])
         if puudu:
@@ -126,6 +130,7 @@ class Retkepaevik:
             return "Kasti avamiseks lisa nimekirja auhind."
         return "Auhinnakast on avamiseks valmis."
 
+    # Loome ülesannete, XP ja teekonna ülevaate.
     def ulevaade(self):
         banner = raam(self.sisu, MEREKARVA)
         banner.configure(height=215)
@@ -170,10 +175,12 @@ class Retkepaevik:
         tekst(kast, "Auhinnad", 18, True).pack(anchor="w")
         tekst(kast, "Ava kogutud XP eest kast.", 13, toon=HALL, laius=190).pack(anchor="w", pady=(4, 0))
 
+    # Loome teise vaatesse suunava nupu.
     def edasi(self, vanem, vaade):
         ttk.Button(vanem, text=f"Ava vaade {vaade}", image=self.pildid["nool"], padding=(2, 8), style="Menuu.TButton",
                    command=lambda: self.ava(vaade)).pack(side="right")
 
+    # Kuvame aktiivsed või tehtud ülesanded.
     def ulesannete_loend(self, kaart):
         pais = raam(kaart)
         pais.pack(fill="x")
@@ -206,10 +213,12 @@ class Retkepaevik:
             tekst(kirjeldus, f'+{too["ul_xp"]} XP', 13, toon="#176A64").pack(anchor="w")
             tk.Frame(kaart, bg=JOON, height=1).pack(fill="x")
 
+    # Vahetame aktiivsete ja tehtud ülesannete vaadet.
     def filter(self, tehtud):
         self.tehtud = tehtud
         self.ava("Ülevaade")
 
+    # Käivitame backendi täitmisfunktsiooni ja uuendame vaadet.
     def lopeta(self, tegevus, indeks):
         viga = tegevus(indeks)
         if viga:
@@ -217,6 +226,7 @@ class Retkepaevik:
         else:
             self.ava(self.vaade)
 
+    # Loendame eesmärgi täidetud etapid.
     def etappide_seis(self):
         etapid = self.backend.andmed["eesmark"]["etapid"]
         tehtud = 0
@@ -225,6 +235,7 @@ class Retkepaevik:
                 tehtud += 1
         return f"{tehtud} / {len(etapid)} etappi tehtud"
 
+    # Loome kahest veerust koosneva vaate.
     def kaks_kaarti(self, pealkiri, vasak_varv=VALGE):
         tekst(self.sisu, pealkiri, 38, True).pack(anchor="w", pady=(0, 18))
         veerud = raam(self.sisu)
@@ -238,6 +249,7 @@ class Retkepaevik:
         parem.grid(row=0, column=1, sticky="nsew", padx=(10, 0))
         return vasak, parem
 
+    # Kuvame pikaajalise eesmärgi ja selle etappide staatuse.
     def eesmark(self):
         vasak, parem = self.kaks_kaarti("Eesmärk")
         eesmark = self.backend.andmed["eesmark"]
@@ -249,7 +261,7 @@ class Retkepaevik:
         tekst(vasak, self.etappide_seis(), toon=HALL).pack(anchor="w", pady=(0, 12))
         nupud = raam(vasak)
         nupud.pack(side="bottom", fill="x", pady=(18, 0))
-        for i, etapp in enumerate(eesmark["etapid"]):
+        for i, etapp in enumerate(eesmark["etapid"]):# Määrame iga etapi staatuse ja kuvame avatud etapi lõpetamise nupu.
             staatus = "Lukus"
             if etapp["tehtud"]:
                 staatus = "Tehtud"
@@ -273,13 +285,14 @@ class Retkepaevik:
         silt.configure(bg=VALGE, padx=8, pady=5)
         silt.place(x=12, y=12)
 
+    # Kuvame auhinnakasti ja kasutaja lisatud auhinnad.
     def auhinnad(self, voit):
         vasak, parem = self.kaks_kaarti("Auhinnad", KREEM)
         self.pilt(vasak, "kast_avatud" if voit else "kast").pack(anchor="w")
         tekst(vasak, f"Võitsid: {voit}!" if voit else "Auhinnakast", 27, True, laius=295).pack(anchor="w", pady=8)
         tekst(vasak, f"Kasti hind {KASTI_HIND} XP", 16, True, "#825416").pack(anchor="w")
         tekst(vasak, self.kasti_vihje(), laius=280).pack(anchor="w", pady=12)
-        saab_avada = self.backend.andmed["xp_kogu"] >= KASTI_HIND and self.backend.andmed["auhinnad"]
+        saab_avada = self.backend.andmed["xp_kogu"] >= KASTI_HIND and self.backend.andmed["auhinnad"]	# Kontrollime, kas auhinnakasti avamiseks on piisavalt XP-d ja vähemalt üks auhind.
         if voit:
             nupp(vasak, "Tagasi retkele", lambda: self.ava("Ülevaade"), "Peamine.TButton").pack(anchor="w")
         elif saab_avada:
@@ -304,6 +317,7 @@ class Retkepaevik:
             tekst(rida, nimi, 16, True, laius=235).pack(side="left")
             tk.Frame(parem, bg=JOON, height=1).pack(fill="x")
 
+    # Käivitame backendi auhinnakasti avamise funktsiooni.
     def ava_kast(self):
         korras, tulemus = self.backend.ava_auhinnakast()
         if korras:
@@ -311,6 +325,7 @@ class Retkepaevik:
         else:
             messagebox.showerror("Auhinnakast", tulemus, parent=self.aken)
 
+    # Loome kasutaja sisendile vastava vormi.
     def vorm(self, liik):
         vormid = {
             "Ülesanne": ("Lisa ülesanne", "Ülesande nimetus", self.backend.lisa_ulesanne),
@@ -335,6 +350,7 @@ class Retkepaevik:
         viga = tekst(kaart, "", 14, toon="#953C35", laius=330)
         viga.pack(anchor="w")
 
+        # Edastame vormi andmed backendile ja kuvame vajadusel veateate.
         def salvesta(event=None):
             if liik == "Ülesanne":
                 try:
@@ -362,7 +378,7 @@ class Retkepaevik:
             xp.bind("<Return>", salvesta)
         nimi.focus_set()
 
-
+# Käivitame programmi graafilise kasutajaliidese.
 def main():
     aken = tk.Tk()
     try:
